@@ -13,6 +13,10 @@ from sklearn.metrics import average_precision_score, roc_auc_score, roc_curve
 def choose_threshold(val_scores: np.ndarray, val_labels: np.ndarray) -> float:
     """Pick the threshold that maximises sensitivity + specificity - 1 (Youden's J)."""
     fpr, tpr, thresholds = roc_curve(val_labels, val_scores)
+    # roc_curve's first threshold is +inf ("flag nothing"); skip it so we
+    # always return a usable threshold, even when the scores separate poorly.
+    finite = np.isfinite(thresholds)
+    fpr, tpr, thresholds = fpr[finite], tpr[finite], thresholds[finite]
     return float(thresholds[np.argmax(tpr - fpr)])
 
 
