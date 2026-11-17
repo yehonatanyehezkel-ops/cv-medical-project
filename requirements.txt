@@ -1,0 +1,5 @@
+torch>=2.2
+medmnist>=3.0
+numpy
+scikit-learn
+matplotlib
